@@ -1,7 +1,9 @@
 // main - file 
-// contains all modules - dashboard, profile, notification, contact us, join waitlist, survey records ...
+// contains all modules - dashboard, profile, notification, contact us, join waitlist, survey records , etc ...
 
 // headless mode :- True
+
+// Functionality :- open and login admin panel
 
 package com.example;
 
@@ -22,52 +24,52 @@ public class posiv {
             Page page = context.newPage();
             
 
-//             page.navigate("https://admin.posiv.org.uk/#");
+            page.navigate("https://admin.posiv.org.uk/#");
 
-//             page.getByPlaceholder("Enter Email").fill("admin@posiv.com");
-//             page.getByPlaceholder("Enter Password").fill("Admin@111");
-//             page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click();  // login admin panel 
+            page.getByPlaceholder("Enter Email").fill("admin@posiv.com");
+            page.getByPlaceholder("Enter Password").fill("Admin@111");
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click();  // login admin panel 
 
-//  page.waitForTimeout(2000);
+ page.waitForTimeout(2000);
  
-// Locator errorToast = page.locator("h2.swal2-title");
-//             if (errorToast.isVisible()) {
-//                 String errorText = errorToast.innerText();
-//                 if (errorText.contains("valid password") || errorText.contains("Invalid credentials")) {
-//                     System.out.println("❌ Please re-verify credentials: " + errorText);
-//                     return; 
-//                 }
-//             }
-// Locator successToast = page.locator("h2.swal2-title");
+Locator errorToast = page.locator("h2.swal2-title");
+            if (errorToast.isVisible()) {
+                String errorText = errorToast.innerText();
+                if (errorText.contains("valid password") || errorText.contains("Invalid credentials")) {
+                    System.out.println("❌ Please re-verify credentials: " + errorText);
+                    return; 
+                }
+            }
+Locator successToast = page.locator("h2.swal2-title");
 
-// if (!successToast.isVisible() || !successToast.innerText().contains("Login successful")) {
-//     System.out.println("❌ Login failed or no success message.");
-//     return; // stop further test
-// }
-//           System.out.println("Login DONE");
+if (!successToast.isVisible() || !successToast.innerText().contains("Login successful")) {
+    System.out.println("❌ Login failed or no success message.");
+    return; // stop further test
+}
+          System.out.println("Login DONE");
 
-//             Thread.sleep(2000);
+            Thread.sleep(2000);
 
-//             dashboard dashboard = new dashboard();
-//             dashboard.dashboard(page); // 1
+            dashboard dashboard = new dashboard();
+            dashboard.dashboard(page); // 1
 
-//             profile profile = new profile();
-//             profile.profile(page); // 2
+            profile profile = new profile();
+            profile.profile(page); // 2
 
-//             notification notification = new notification();
-//             notification.notification(page); // 3
+            notification notification = new notification();
+            notification.notification(page); // 3
 
-//             contact_us contact_us = new contact_us();
-//             contact_us.contact_us(page); // 4
+            contact_us contact_us = new contact_us();
+            contact_us.contact_us(page); // 4
 
-//             join_waitlist join_waitlist = new join_waitlist();
-//             join_waitlist.join_waitlist();  // 5
+            join_waitlist join_waitlist = new join_waitlist();
+            join_waitlist.join_waitlist();  // 5
 
-//             survey_records survey_records = new survey_records();
-//             survey_records.survey_records(page); // 6
+            survey_records survey_records = new survey_records();
+            survey_records.survey_records(page); // 6
 
-            test test = new test();
-            test.test(page); // 7
+            faq faq = new faq();
+            faq.faq(page); // 7
 
         } catch (Exception e) {
             e.printStackTrace();

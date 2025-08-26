@@ -1,3 +1,5 @@
+// Functionality :- click on every button and redirects to every page ( 5 )
+
 package com.example;
 
 import com.microsoft.playwright.Page;
