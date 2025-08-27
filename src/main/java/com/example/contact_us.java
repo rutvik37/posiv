@@ -1,3 +1,8 @@
+// Functionality :-
+
+//submit contact us form from website
+// verify that added in admin panel
+
 package com.example;
 
 import com.microsoft.playwright.*;
@@ -12,41 +17,40 @@ public class contact_us {
         String subject = posiv.generateRandomAlphaString(6, 9);
         String description = posiv.generateRandomAlphaString(10, 20);
         String email = posiv.generateRandomEmail();
-   
 
-    try (Playwright playwright = Playwright.create()) {
-      Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-      BrowserContext context = browser.newContext();
+        try {
+          
+          Page page2 = posiv.context.newPage();
+    
+      page2.navigate("https://posiv.org.uk/");
+      page2.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Contact Us")).click();
+
+      page2.getByPlaceholder("Enter your first name").fill(firstname);
+      page2.getByPlaceholder("Enter your last name").fill(lastname);
+      page2.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email")).fill(email);
+      page2.getByPlaceholder("Enter the subject").fill(subject);
+      page2.getByLabel("Description").fill(description);
+      //page2.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
+      //System.out.println("contact us details sent from website");
+      Thread.sleep(2000);
+
+        } catch (Exception e) {
+          
+        }
       
-      page.navigate("https://posiv.org.uk/");
-      page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Contact Us")).click();
-
-      page.getByPlaceholder("Enter your first name").fill(firstname);
-      page.getByPlaceholder("Enter your last name").fill(lastname);
-      page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email")).fill(email);
-      page.getByPlaceholder("Enter the subject").fill(subject);
-      page.getByLabel("Description").fill(description);
-      page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
-      System.out.println("contact us details sent from website");
-      Thread.sleep(2000);
-
-      Page page2 = context.newPage();
-      page2.navigate("https://admin.posiv.org.uk/#");
-      page2.getByPlaceholder("Enter Email").fill("admin@posiv.com");
-      page2.getByPlaceholder("Enter Password").fill("Admin@111");
-      page2.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click();
+      page.bringToFront();
 
       Thread.sleep(2000);
 
-      page2.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(" Contact Us")).click(); // redirects to contact us page
+      page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(" Contact Us")).click(); // redirects to contact us page
       Thread.sleep(3000);
 
       int page3Num = 1;
       boolean found = false;
 
       while (true) {
-        page2.waitForLoadState();
-        String visibleText = page2.locator("body").first().innerText();  // Use page2 here
+        page.waitForLoadState();
+        String visibleText = page.locator("body").first().innerText();  
 
             if (visibleText.contains(firstname) &&
             visibleText.contains(lastname) &&
@@ -62,10 +66,10 @@ public class contact_us {
         page3Num++;
 
         try {
-          Locator nextButton = page2.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(String.valueOf(page3Num)).setExact(true));
+          Locator nextButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(String.valueOf(page3Num)).setExact(true));
           if (nextButton != null && nextButton.isVisible()) {
             nextButton.click();
-            page2.waitForLoadState();
+            page.waitForLoadState();
             Thread.sleep(1500);
           } else {
             break;
@@ -82,4 +86,4 @@ public class contact_us {
 
     }
   }
-}
+

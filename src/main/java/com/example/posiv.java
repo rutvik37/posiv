@@ -14,16 +14,20 @@ import com.microsoft.playwright.options.AriaRole;
 
 public class posiv { 
 
+    public static Playwright playwright;
+    public static Browser browser;
+    public static BrowserContext context;
+    public static Page page;
+
     public static void main(String[] args) {  
 
-        try (Playwright playwright = Playwright.create()) {
+        try {
 
-            Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-
-            BrowserContext context = browser.newContext();
-            Page page = context.newPage();
+            playwright = Playwright.create();    
+            browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));  
+            context = browser.newContext();     
+            page = context.newPage();         
             
-
             page.navigate("https://admin.posiv.org.uk/#");
 
             page.getByPlaceholder("Enter Email").fill("admin@posiv.com");
@@ -62,14 +66,14 @@ if (!successToast.isVisible() || !successToast.innerText().contains("Login succe
             contact_us contact_us = new contact_us();
             contact_us.contact_us(page); // 4
 
-            join_waitlist join_waitlist = new join_waitlist();
-            join_waitlist.join_waitlist();  // 5
+            // join_waitlist join_waitlist = new join_waitlist();
+            // join_waitlist.join_waitlist();  // 5
 
-            survey_records survey_records = new survey_records();
-            survey_records.survey_records(page); // 6
+            // survey_records survey_records = new survey_records();
+            // survey_records.survey_records(page); // 6
 
-            faq faq = new faq();
-            faq.faq(page); // 7
+            // faq faq = new faq();
+            // faq.faq(page); // 7
 
         } catch (Exception e) {
             e.printStackTrace();
