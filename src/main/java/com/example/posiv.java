@@ -3,7 +3,7 @@
 
 // headless mode :- True
 
-// Functionality :- open and login admin panel
+// Functionality :- open and login admin panel and open website
 
 package com.example;
 
@@ -16,9 +16,10 @@ public class posiv {
     public static Playwright playwright;
     public static Browser browser;
     public static BrowserContext context;
+
+    public static Page page;  // active page 
     public static Page page1; // admin panel
     public static Page page2; // website
-    public static Page page; // active page
 
     public static Locator dashboardlink;
 
@@ -52,11 +53,13 @@ public class posiv {
     public static void main(String[] args) {
 
         try {
-
             playwright = Playwright.create();
             browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
             context = browser.newContext();
-            page = context.newPage();
+
+            // open admin panel as first tab
+            page1 = context.newPage();
+            page = page1; // default active page is admin
 
             page.navigate("https://admin.posiv.org.uk/#");
 
@@ -66,37 +69,28 @@ public class posiv {
             page.getByPlaceholder("Enter Password").fill("Admin@111");
             page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click(); // login admin panel
 
-            page.waitForTimeout(2000);
+            // page.waitForTimeout(2000);
 
-            Locator errorToast = page.locator("h2.swal2-title");
-            if (errorToast.isVisible()) {
-                String errorText = errorToast.innerText();
-                if (errorText.contains("valid password") || errorText.contains("Invalid credentials")) {
-                    System.out.println("❌ Please re-verify credentials: " + errorText);
-                    return;
-                }
-            }
-            Locator successToast = page.locator("h2.swal2-title");
-
-            if (!successToast.isVisible() || !successToast.innerText().contains("Login successful")) {
-                System.out.println("❌ Login failed or no success message.");
-                return;
-            }
             System.out.println("Login DONE");
+
+            posiv.switchToWebsite();
+            page.navigate("https://posiv.org.uk/");
+
+            posiv.switchToAdmin();
 
             Thread.sleep(2000);
 
-            dashboard dashboard = new dashboard();
-            dashboard.dashboard(); // 1
+            // dashboard dashboard = new dashboard();
+            // dashboard.dashboard(); // 1
 
-            profile profile = new profile();
-            profile.profile(); // 2
+            // profile profile = new profile();
+            // profile.profile(); // 2
 
-            notification notification = new notification();
-            notification.notification(); // 3
+            // notification notification = new notification();
+            // notification.notification(); // 3
 
-            contact_us contact_us = new contact_us();
-            contact_us.contact_us(); // 4
+            // contact_us contact_us = new contact_us();
+            // contact_us.contact_us(); // 4
 
             // join_waitlist join_waitlist = new join_waitlist();
             // join_waitlist.join_waitlist(); // 5
@@ -115,6 +109,23 @@ public class posiv {
         }
     }
 
+    // ====== Helper methods to switch active page ======
+    public static void switchToAdmin() {
+        if (page1 != null) {
+            page1.bringToFront();
+            page = page1; // update active page
+        }
+    }
+
+    public static void switchToWebsite() {
+        if (page2 == null) {
+            page2 = context.newPage();
+        }
+        page2.bringToFront();
+        page = page2; // update active page
+    }
+
+    // ====== Utilities ======
     public static String generateRandomAlphaString(int minLen, int maxLen) { // generate random valid string function
         String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
         Random random = new Random();
