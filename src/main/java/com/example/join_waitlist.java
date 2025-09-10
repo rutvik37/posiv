@@ -1,8 +1,11 @@
 package com.example;
 
 import com.microsoft.playwright.*;
-
 import com.microsoft.playwright.options.AriaRole;
+
+import static com.example.posiv.page;
+import static com.example.posiv.page2;
+
 
 public class join_waitlist {
 
@@ -15,25 +18,17 @@ public class join_waitlist {
       BrowserContext context = browser.newContext();
       Page page = context.newPage();
 
-       String name = posiv.generateRandomAlphaString(4, 6);
-        String phone = String.valueOf(1000000000L + (long)(Math.random() * 9000000000L));
-        String email2 = posiv.generateRandomEmail();
-        String message2 = posiv.generateRandomAlphaString(6, 9);
-
-        String name2 = posiv.generateRandomAlphaString(4, 6);
-        String phone2 = String.valueOf(1000000000L + (long)(Math.random() * 9000000000L));
-        String email3 = posiv.generateRandomEmail();
-        String message3 = posiv.generateRandomAlphaString(6, 9);
+        
 
       // ======= Step 1: Fill Supporters Form ========
       page.navigate("https://posiv.org.uk/");
       Thread.sleep(3000);
 
       page.locator("section").filter(new Locator.FilterOptions().setHasText("Transform Your Mind,")).getByRole(AriaRole.BUTTON).click();
-      page.getByPlaceholder("Enter your name").fill(name);
-      page.getByLabel("Email address").fill(email2);
-      page.getByPlaceholder("Enter your contact number").fill(phone);
-      page.getByLabel("Share your Message").fill(message2);
+      page.getByPlaceholder("Enter your name").fill(posiv.name);
+      page.getByLabel("Email address").fill(posiv.email2);
+      page.getByPlaceholder("Enter your contact number").fill(posiv.phone);
+      page.getByLabel("Share your Message").fill(posiv.message2);
       Thread.sleep(2000);
       page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
       System.out.println("Supporters form submitted.");
@@ -43,10 +38,10 @@ public class join_waitlist {
       // page.getByRole(AriaRole.NAVIGATION).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Join waitlist")).click();
       page.locator("section").filter(new Locator.FilterOptions().setHasText("Transform Your Mind,")).getByRole(AriaRole.BUTTON).click();
       page.getByLabel("Role").selectOption("directories");
-      page.getByPlaceholder("Enter your name").fill(name2);
-      page.getByLabel("Email address").fill(email3);
-      page.getByPlaceholder("Enter your contact number").fill(phone2);
-      page.getByLabel("Share your Message").fill(message3);
+      page.getByPlaceholder("Enter your name").fill(posiv.name2);
+      page.getByLabel("Email address").fill(posiv.email3);
+      page.getByPlaceholder("Enter your contact number").fill(posiv.phone2);
+      page.getByLabel("Share your Message").fill(posiv.message3);
       Thread.sleep(2000);
       page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
       System.out.println("Directories form submitted.");
@@ -71,10 +66,10 @@ public class join_waitlist {
         adminPage.waitForLoadState();
         String visibleText = adminPage.locator("body").first().innerText();
 
-        if (visibleText.contains(name) &&
-            visibleText.contains(email2) &&
-            visibleText.contains(phone) &&
-            visibleText.contains(message2)) {
+        if (visibleText.contains(posiv.name) &&
+            visibleText.contains(posiv.email2) &&
+            visibleText.contains(posiv.phone) &&
+            visibleText.contains(posiv.message2)) {
 
           System.out.println("Supporters data found in admin panel.");
           found = true;
@@ -112,10 +107,10 @@ public class join_waitlist {
         adminPage.waitForLoadState();
         String visibleText = adminPage.locator("body").first().innerText();
 
-        if (visibleText.contains(name2) &&
-            visibleText.contains(email3) &&
-            visibleText.contains(phone2) &&
-            visibleText.contains(message3)) {
+        if (visibleText.contains(posiv.name2) &&
+            visibleText.contains(posiv.email3) &&
+            visibleText.contains(posiv.phone2) &&
+            visibleText.contains(posiv.message3)) {
 
           System.out.println("Directories data found in admin panel.");
           found1 = true;

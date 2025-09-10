@@ -4,16 +4,16 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
+import static com.example.posiv.page;
+import static com.example.posiv.page2;
+
 public class faq {
 
     public void faq(Page page) {
 
         try {
 
-            String question1 = posiv.generateRandomAlphaString(5, 8);
-            String answer1 = posiv.generateRandomAlphaString(5, 8);
-            String question2 = posiv.generateRandomAlphaString(5, 8);
-            String answer2 = posiv.generateRandomAlphaString(5, 8);
+           
             
              page.navigate("https://admin.posiv.org.uk/#");
 
@@ -31,10 +31,10 @@ public class faq {
     page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("+ Add")).click();
     page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your question")).click();
     
-    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your question")).fill(question1);
+    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your question")).fill(posiv.question1);
     
     page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your answer")).click();
-    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your answer")).fill(answer1);
+    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your answer")).fill(posiv.answer1);
     page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add").setExact(true)).click();
 
     System.out.println("Faq create successfully");
@@ -53,7 +53,7 @@ page2.waitForTimeout(2000);
 
 Object result = page2.evaluate("() => {" +
     " const text = document.body.innerText;" +
-    " return text.includes('" + question1 + "');" +
+    " return text.includes('" + posiv.question1 + "');" +
 "}");
 
 if (result instanceof Boolean) {
@@ -72,7 +72,7 @@ Thread.sleep(2000);
     Thread.sleep(2000);
     
 
-    String rowName = question1 + " " + answer1;
+    String rowName = posiv.question1 + " " + posiv.answer1;
 
 page.getByRole(
     AriaRole.ROW,
@@ -81,9 +81,9 @@ page.getByRole(
 
 
     // page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your question")).click();
-    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your question")).fill(question2);
+    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your question")).fill(posiv.question2);
     // page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your answer")).click();
-    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your answer")).fill(answer2);
+    page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your answer")).fill(posiv.answer2);
     page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit")).click();
     System.out.println("Faq updated successfully");
     Thread.sleep(2000);
@@ -97,7 +97,7 @@ int totalPages = page.getByRole(AriaRole.BUTTON).all().size();
 for (int i = 1; i <= totalPages; i++) {
     
     Locator row = page.getByRole(AriaRole.ROW,
-            new Page.GetByRoleOptions().setName(question2 + " " + answer2));
+            new Page.GetByRoleOptions().setName(posiv.question2 + " " + posiv.answer2));
 
     if (row.count() > 0) {
         
@@ -120,10 +120,10 @@ if (!found) {
     System.out.println("❌ Text 'a' not found in pagination.");
 }
 
-System.out.println(question1);
-System.out.println(question2);
-System.out.println(answer1);
-System.out.println(answer2);
+System.out.println(posiv.question1);
+System.out.println(posiv.question2);
+System.out.println(posiv.answer1);
+System.out.println(posiv.answer2);
 Thread.sleep(2000);
             System.out.println("✅ 7 . FAQ"); 
             return;

@@ -11,63 +11,95 @@ import java.util.Random;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 
-
-public class posiv { 
+public class posiv {
 
     public static Playwright playwright;
     public static Browser browser;
     public static BrowserContext context;
-    public static Page page;
+    public static Page page1; // admin panel
+    public static Page page2; // website
+    public static Page page; // active page
 
-    public static void main(String[] args) {  
+    public static Locator dashboardlink;
+
+    public static String title = generateRandomAlphaString(5, 8);
+    public static String message = generateRandomAlphaString(5, 8);
+
+    public static String firstname = generateRandomAlphaString(4, 5);
+    public static String lastname = generateRandomAlphaString(4, 5);
+    public static String subject = generateRandomAlphaString(6, 9);
+    public static String description = generateRandomAlphaString(10, 20);
+    public static String email = generateRandomEmail();
+
+    public static String name = generateRandomAlphaString(4, 6);
+    public static String phone = String.valueOf(1000000000L + (long) (Math.random() * 9000000000L));
+    public static String email2 = generateRandomEmail();
+    public static String message2 = generateRandomAlphaString(6, 9);
+
+    public static String name2 = generateRandomAlphaString(4, 6);
+    public static String phone2 = String.valueOf(1000000000L + (long) (Math.random() * 9000000000L));
+    public static String email3 = generateRandomEmail();
+    public static String message3 = generateRandomAlphaString(6, 9);
+
+    public static String email4 = generateRandomEmail();
+    public static String email5 = generateRandomEmail();
+
+    public static String question1 = generateRandomAlphaString(5, 8);
+    public static String answer1 = generateRandomAlphaString(5, 8);
+    public static String question2 = generateRandomAlphaString(5, 8);
+    public static String answer2 = generateRandomAlphaString(5, 8);
+
+    public static void main(String[] args) {
 
         try {
 
-            playwright = Playwright.create();    
-            browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));  
-            context = browser.newContext();     
-            page = context.newPage();         
-            
+            playwright = Playwright.create();
+            browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+            context = browser.newContext();
+            page = context.newPage();
+
             page.navigate("https://admin.posiv.org.uk/#");
+
+            posiv.dashboardlink = posiv.page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Dashboard"));
 
             page.getByPlaceholder("Enter Email").fill("admin@posiv.com");
             page.getByPlaceholder("Enter Password").fill("Admin@111");
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click();  // login admin panel 
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click(); // login admin panel
 
- page.waitForTimeout(2000);
- 
-Locator errorToast = page.locator("h2.swal2-title");
+            page.waitForTimeout(2000);
+
+            Locator errorToast = page.locator("h2.swal2-title");
             if (errorToast.isVisible()) {
                 String errorText = errorToast.innerText();
                 if (errorText.contains("valid password") || errorText.contains("Invalid credentials")) {
                     System.out.println("❌ Please re-verify credentials: " + errorText);
-                    return; 
+                    return;
                 }
             }
-Locator successToast = page.locator("h2.swal2-title");
+            Locator successToast = page.locator("h2.swal2-title");
 
-if (!successToast.isVisible() || !successToast.innerText().contains("Login successful")) {
-    System.out.println("❌ Login failed or no success message.");
-    return; // stop further test
-}
-          System.out.println("Login DONE");
+            if (!successToast.isVisible() || !successToast.innerText().contains("Login successful")) {
+                System.out.println("❌ Login failed or no success message.");
+                return;
+            }
+            System.out.println("Login DONE");
 
             Thread.sleep(2000);
 
             dashboard dashboard = new dashboard();
-            dashboard.dashboard(page); // 1
+            dashboard.dashboard(); // 1
 
             profile profile = new profile();
-            profile.profile(page); // 2
+            profile.profile(); // 2
 
             notification notification = new notification();
-            notification.notification(page); // 3
+            notification.notification(); // 3
 
             contact_us contact_us = new contact_us();
-            contact_us.contact_us(page); // 4
+            contact_us.contact_us(); // 4
 
             // join_waitlist join_waitlist = new join_waitlist();
-            // join_waitlist.join_waitlist();  // 5
+            // join_waitlist.join_waitlist(); // 5
 
             // survey_records survey_records = new survey_records();
             // survey_records.survey_records(page); // 6
@@ -75,12 +107,15 @@ if (!successToast.isVisible() || !successToast.innerText().contains("Login succe
             // faq faq = new faq();
             // faq.faq(page); // 7
 
+            test test = new test();
+            test.test();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    public static String generateRandomAlphaString(int minLen, int maxLen) {   // generate random valid string function 
+    public static String generateRandomAlphaString(int minLen, int maxLen) { // generate random valid string function
         String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
         Random random = new Random();
         int length = random.nextInt(maxLen - minLen + 1) + minLen;
@@ -92,11 +127,10 @@ if (!successToast.isVisible() || !successToast.innerText().contains("Login succe
         return sb.toString();
     }
 
-    public static String generateRandomEmail() { 
+    public static String generateRandomEmail() {
         String alphabet = "abcdefghijklmnopqrstuvwxyz";
         String digits = "0123456789";
         Random random = new Random();
-
 
         int nameLength = random.nextInt(5) + 5;
         int domainLength = random.nextInt(5) + 3;

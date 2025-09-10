@@ -7,20 +7,22 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.AriaRole;
 
+import static com.example.posiv.page;
+import static com.example.posiv.page2;
+
 public class survey_records 
 {
 
 public void survey_records ( Page page) throws InterruptedException {
 
-        String email4 = posiv.generateRandomEmail();
-        String email5 = posiv.generateRandomEmail();
+        
 
       page.navigate("https://posiv.org.uk/");
 
       page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Complete Survey Form")).click(); // supporters
 
     
-      page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email")).fill(""+email4);
+      page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email")).fill(""+posiv.email4);
       page.getByRole(AriaRole.RADIO, new Page.GetByRoleOptions().setName("A Yes")).check(); Thread.sleep(2000); 
       page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Next")).click();
       page.getByRole(AriaRole.RADIO, new Page.GetByRoleOptions().setName("B No")).check();
@@ -33,7 +35,7 @@ public void survey_records ( Page page) throws InterruptedException {
         
       page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Professional Survey")).click(); // directories
 
-      page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email")).fill(""+email5);
+      page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email")).fill(""+posiv.email5);
       page.getByRole(AriaRole.RADIO, new Page.GetByRoleOptions().setName("A Yes")).check(); Thread.sleep(2000); 
       page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Next")).click();
       page.getByRole(AriaRole.RADIO, new Page.GetByRoleOptions().setName("£1000")).check();
@@ -61,7 +63,7 @@ public void survey_records ( Page page) throws InterruptedException {
         boolean isSupportersSurveyCorrect = false;
         boolean isProfessionalSurveyCorrect = false;
 
-if (adminpage2.content().contains(email4)) {
+if (adminpage2.content().contains(posiv.email4)) {
     System.out.println("'Supporters Survey' details found");
     isSupportersSurveyCorrect = true;
 } else {
@@ -74,7 +76,7 @@ Thread.sleep(1000);
 adminpage2.getByLabel("Filter by:").selectOption("Directories");
 Thread.sleep(2000);
 
-if (adminpage2.content().contains(email5)) {
+if (adminpage2.content().contains(posiv.email5)) {
     System.out.println("'Professional Survey' details found");
     isProfessionalSurveyCorrect = true;
 } else {
