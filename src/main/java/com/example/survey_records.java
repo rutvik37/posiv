@@ -17,9 +17,15 @@ public void survey_records ( Page page) throws InterruptedException {
 
         
 
-      page.navigate("https://posiv.org.uk/");
+    //   page.navigate("https://posiv.org.uk/");
+    posiv.switchToWebsite();
 
-      page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Complete Survey Form")).click(); // supporters
+    System.out.println("DD");
+
+     page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cancel")).click();
+    page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Complete Survey Form")).click();
+
+      //page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Complete Survey Form")).click(); // supporters
 
     
       page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Enter your email")).fill(""+posiv.email4);
@@ -44,39 +50,40 @@ public void survey_records ( Page page) throws InterruptedException {
       page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();  
       System.out.println("'Professional Survey' details sent");   Thread.sleep(2000); 
 
-            try (Playwright playwright = Playwright.create()) {
-              Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+            // try (Playwright playwright = Playwright.create()) {
+            //   Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
 
-            BrowserContext context = browser.newContext();
-            Page adminpage2 = context.newPage(); 
+            // BrowserContext context = browser.newContext();
+            // Page adminpage2 = context.newPage(); 
       
-            adminpage2.navigate("https://admin.posiv.org.uk/#");
+            // adminpage2.navigate("https://admin.posiv.org.uk/#");
+            posiv.switchToAdmin();
 
-            adminpage2.getByPlaceholder("Enter Email").fill("admin@posiv.com");
-            adminpage2.getByPlaceholder("Enter Password").fill("Admin@111");
-            adminpage2.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click();
+            page.getByPlaceholder("Enter Email").fill("admin@posiv.com");
+            page.getByPlaceholder("Enter Password").fill("Admin@111");
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Log in")).click();
 
             Thread.sleep(2000);
 
-            adminpage2.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(" Survey Records")).click(); Thread.sleep(2000);
+            page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(" Survey Records")).click(); Thread.sleep(2000);
 
         boolean isSupportersSurveyCorrect = false;
         boolean isProfessionalSurveyCorrect = false;
 
-if (adminpage2.content().contains(posiv.email4)) {
+if (page.content().contains(posiv.email4)) {
     System.out.println("'Supporters Survey' details found");
     isSupportersSurveyCorrect = true;
 } else {
     System.out.println("❌ Supporters Survey details Not found");
 }
 
-adminpage2.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(" Survey Records")).click(); 
+page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(" Survey Records")).click(); 
 Thread.sleep(1000);
 
-adminpage2.getByLabel("Filter by:").selectOption("Directories");
+page.getByLabel("Filter by:").selectOption("Directories");
 Thread.sleep(2000);
 
-if (adminpage2.content().contains(posiv.email5)) {
+if (page.content().contains(posiv.email5)) {
     System.out.println("'Professional Survey' details found");
     isProfessionalSurveyCorrect = true;
 } else {
@@ -87,8 +94,7 @@ if (isSupportersSurveyCorrect && isProfessionalSurveyCorrect) {
     System.out.println("✅ 6 . Survey_records");
 }
 
-
     }
   }
-}
+
 

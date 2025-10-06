@@ -80,17 +80,17 @@ public class posiv {
 
             Thread.sleep(2000);
 
-            // dashboard dashboard = new dashboard();
-            // dashboard.dashboard(); // 1
+            dashboard dashboard = new dashboard();
+            dashboard.dashboard(); // 1
 
-            // profile profile = new profile();
-            // profile.profile(); // 2
+            profile profile = new profile();
+            profile.profile(); // 2
 
-            // notification notification = new notification();
-            // notification.notification(); // 3
+            notification notification = new notification();
+            notification.notification(); // 3
 
-            // contact_us contact_us = new contact_us();
-            // contact_us.contact_us(); // 4
+            contact_us contact_us = new contact_us();
+            contact_us.contact_us(); // 4
 
             // join_waitlist join_waitlist = new join_waitlist();
             // join_waitlist.join_waitlist(); // 5
@@ -101,15 +101,14 @@ public class posiv {
             // faq faq = new faq();
             // faq.faq(page); // 7
 
-            test test = new test();
-            test.test();
+            // test test = new test();
+            // test.test();
 
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    // ====== Helper methods to switch active page ======
     public static void switchToAdmin() {
         if (page1 != null) {
             page1.bringToFront();
@@ -125,7 +124,7 @@ public class posiv {
         page = page2; // update active page
     }
 
-    // ====== Utilities ======
+    
     public static String generateRandomAlphaString(int minLen, int maxLen) { // generate random valid string function
         String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
         Random random = new Random();
